@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - My Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Theme Variables */
+        html {
+            --bg-primary: #000000;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-light: #b0b0b0;
+            --accent-blue: #3498db;
+            --accent-red: #ff6b6b;
+            --accent-red-hover: #ff5252;
+            --border-color: #2d2d2d;
+        }
+
+        html[data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-tertiary: #eeeeee;
+            --text-primary: #1a1a1a;
+            --text-secondary: #333333;
+            --text-light: #555555;
+            --accent-blue: #2980b9;
+            --accent-red: #e74c3c;
+            --accent-red-hover: #c0392b;
+            --border-color: #cccccc;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav {
+            background: var(--accent-blue);
+            padding: 12px 20px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        header {
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            border-bottom: 2px solid var(--accent-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        #themetoggle {
+            padding: 8px 15px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: 600;
+        }
+
+        #themetoggle:hover {
+            background: #2980b9;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .cart-empty h2 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 20px;
+            background: var(--accent-blue);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .continue-shopping:hover {
+            background: #2980b9;
+        }
+
+        .cart-items {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .cart-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--accent-blue);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .item-price {
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .qty-btn:hover {
+            background: #2980b9;
+        }
+
+        .item-subtotal {
+            text-align: right;
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .remove-btn {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: 600;
+        }
+
+        .remove-btn:hover {
+            background: var(--accent-red-hover);
+        }
+
+        .cart-summary {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid var(--border-color);
+            max-width: 400px;
+            margin-left: auto;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-row:last-of-type {
+            border-bottom: 2px solid var(--accent-blue);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--accent-red);
+            padding-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: var(--accent-red-hover);
+        }
+
+        .clear-cart-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .clear-cart-btn:hover {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 450px;
+            border: 2px solid var(--accent-blue);
+            animation: slideDown 0.3s ease;
+        }
+
+        .modal-content h2 {
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            background: var(--bg-tertiary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .modal-btn.confirm {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            background: var(--accent-red-hover);
+            transform: translateY(-2px);
+        }
+
+        .modal-btn.cancel {
+            background: transparent;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .modal-btn.cancel:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .form-error {
+            color: var(--accent-red);
+            font-size: 0.85rem;
+            margin-top: -5px;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .info-box {
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--accent-blue);
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cart-header,
+            .cart-item {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                font-size: 0.9rem;
+            }
+
+            .cart-summary {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="products.html">PRODUCTS</a>
+        <a href="cart.html">CART</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="about.html">ABOUT</a>
+    </nav>
+
+    <header>
+        <h1>🛒 Shopping Cart</h1>
+        <div class="header-controls">
+            <button id="themetoggle">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <div class="cart-container">
+        <div id="emptyCart" class="cart-empty" style="display: none;">
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added anything to your cart yet.</p>
+            <a href="products.html" class="continue-shopping">Continue Shopping</a>
+        </div>
+
+        <div id="cartContent" style="display: none;">
+            <div class="cart-items">
+                <div class="cart-header">
+                    <div>Product</div>
+                    <div>Price</div>
+                    <div>Quantity</div>
+                    <div style="text-align: right;">Action</div>
+                </div>
+                <div id="cartItemsList"></div>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span>KSh <span id="subtotal">0</span></span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span>KSh <span id="shipping">0</span></span>
+                </div>
+                <div class="summary-row">
+                    <span>Total:</span>
+                    <span>KSh <span id="total">0</span></span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+                <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- M-Pesa Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <h2>💳 M-Pesa Payment</h2>
+            <p>Complete your purchase using M-Pesa</p>
+            
+            <div class="info-box">
+                <strong>Total Amount:</strong> KSh <span id="modalTotal">0</span>
+            </div>
+
+            <form class="modal-form" id="paymentForm">
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number *</label>
+                    <input 
+                        type="tel" 
+                        id="phoneNumber" 
+                        placeholder="+254 700 000000" 
+                        required
+                    >
+                    <div class="form-error" id="phoneError">Please enter a valid Kenyan phone number</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mpesaPin">M-Pesa PIN *</label>
+                    <input 
+                        type="password" 
+                        id="mpesaPin" 
+                        placeholder="****" 
+                        required
+                        maxlength="4"
+                    >
+                    <div class="form-error" id="pinError">PIN must be 4 digits</div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn cancel" onclick="closeCheckoutModal()">Cancel</button>
+                    <button type="submit" class="modal-btn confirm">Confirm Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themetoggle');
+        const htmlElement = document.documentElement;
+        
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        updateThemeButton(currentTheme);
+        
+        function updateThemeButton(theme) {
+            if (theme === 'light') {
+                themeToggle.textContent = '🌙 Dark Mode';
+            } else {
+                themeToggle.textContent = '☀️ Light Mode';
+            }
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        });
+
+        // Cart Functions
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const emptyCart = document.getElementById('emptyCart');
+            const cartContent = document.getElementById('cartContent');
+            const cartItemsList = document.getElementById('cartItemsList');
+
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartContent.style.display = 'none';
+                return;
+            }
+
+            emptyCart.style.display = 'none';
+            cartContent.style.display = 'block';
+            cartItemsList.innerHTML = '';
+
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-price">KSh ${parseInt(item.price).toLocaleString()}</div>
+                    <div class="item-quantity">
+                        <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">−</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="item-subtotal">KSh ${itemTotal.toLocaleString()}</span>
+                        <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+                    </div>
+                `;
+                cartItemsList.appendChild(cartItem);
+            });
+
+            const shipping = subtotal > 0 ? 500 : 0;
+            const total = subtotal + shipping;
+
+            document.getElementById('subtotal').textContent = subtotal.toLocaleString();
+            document.getElementById('shipping').textContent = shipping.toLocaleString();
+            document.getElementById('total').textContent = total.toLocaleString();
+        }
+
+        function updateQuantity(productId, change) {
+            const cart = getCart();
+            const item = cart.find(i => i.id == productId);
+            
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeItem(productId);
+                } else {
+                    saveCart(cart);
+                }
+            }
+        }
+
+        function removeItem(productId) {
+            const cart = getCart();
+            const updatedCart = cart.filter(item => item.id != productId);
+            saveCart(updatedCart);
+        }
+
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your entire cart?')) {
+                localStorage.removeItem('cart');
+                renderCart();
+            }
+        }
+
+        function checkout() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 500;
+            document.getElementById('modalTotal').textContent = total.toLocaleString();
+            openCheckoutModal();
+        }
+
+        function openCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('active');
+            document.getElementById('paymentForm').reset();
+            clearFormErrors();
+        }
+
+        function clearFormErrors() {
+            document.getElementById('phoneError').classList.remove('show');
+            document.getElementById('pinError').classList.remove('show');
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('checkoutModal');
+            if (event.target === modal) {
+                closeCheckoutModal();
+            }
+        });
+
+        // Handle payment form submission
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const pin = document.getElementById('mpesaPin').value.trim();
+            let isValid = true;
+
+            clearFormErrors();
+
+            // Validate phone number (Kenyan format: +254XXXXXXXXX or 0XXXXXXXXX)
+            const phoneRegex = /^(\+254|0)[0-9]{9}$/;
+            if (!phoneRegex.test(phone)) {
+                document.getElementById('phoneError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate PIN (exactly 4 digits)
+            if (pin.length !== 4 || !/^[0-9]{4}$/.test(pin)) {
+                document.getElementById('pinError').classList.add('show');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Process payment
+            const cart = getCart();
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 500;
+            
+            const paymentData = {
+                phone: phone,
+                pin: '*'.repeat(pin.length),
+                amount: total,
+                timestamp: new Date().toISOString(),
+                items: cart
+            };
+
+            console.log('Payment initiated:', paymentData);
+
+            // Show success message
+            alert(`✅ Payment initiated!\nAmount: KSh ${total.toLocaleString()}\nPhone: ${phone}\n\nPlease complete the M-Pesa prompt on your phone.`);
+            
+            // Clear cart and close modal
+            localStorage.removeItem('cart');
+            closeCheckoutModal();
+            renderCart();
+        })
+
+        // Initialize cart on page load
+        renderCart();
+    </script>
+</body>
+</html>

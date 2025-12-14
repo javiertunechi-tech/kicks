@@ -1,0 +1,170 @@
+
+body {
+    background-image: none;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+:root{
+    /* root variables can go here */
+}
+.dark {
+    background: #45df85;
+    background-color: aliceblue;
+
+}
+
+header, nav {
+    padding: 20px;
+    background: #3498db;
+    color: white;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+.products-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-card {
+    background: #f2f2f2;
+    padding: 15px;
+    border-radius: 8px;
+    transition: transform .3s;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+}
+
+button {
+    padding: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.tick {
+
+}
+
+/* Uniform product image sizing and responsive grid */
+.products-card .product-image,
+.product-card img,
+.products-card img,
+.product-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.products-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* Products page (scoped) */
+.products-page {
+    background-image: none;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* About page styles */
+.about-page .hero{
+    padding: 40px 20px;
+    text-align: center;
+}
+.about-page {
+    /* Same background as all other pages */
+    background-color: #000000;
+    background-image: none;
+    color: #ffffff;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+.about-page .lead{
+    color: rgba(255,255,255,0.9);
+    max-width: 800px;
+    margin: 8px auto 0;
+    font-size: 1.05rem;
+}
+.about-page main{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+.about-page section{    
+    margin-bottom: 32px;
+}
+.about-page .values-grid{
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.about-page .value{
+    background: rgba(255,255,255,0.04);
+    padding: 16px;
+    border-radius: 8px;
+    flex: 1 1 220px;
+}
+.about-page .team-grid{
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.about-page .team-member{
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+    flex: 1 1 180px;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.about-page .team-member:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(255,255,255,0.03);
+    border-color: rgba(255,255,255,0.12);
+}
+.about-page .team-avatar{
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: #9b5de5;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+.about-page .button{
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.about-page footer{
+    padding: 20px;
+    text-align: center;
+    color: rgba(255,255,255,0.75);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    margin-top: 40px;
+}
+
+/* Contact page styles */
+.contact-page {
+    background-color: #000000;
+    color: #ffffff;
+}

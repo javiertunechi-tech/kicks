@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shop - Premium Authentic Products</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #1a1a1a;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #3498db;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        #themetoggle {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        #themetoggle:hover {
+            background: #2980b9;
+        }
+
+        nav {
+            background: #3498db;
+            padding: 12px 20px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.15) 0%, rgba(52, 152, 219, 0.05) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000" width="1200" height="600"/><circle cx="100" cy="100" r="80" fill="%23333" opacity="0.1"/><circle cx="1100" cy="500" r="100" fill="%233498db" opacity="0.05"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            color: #d0d0d0;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #3498db;
+        }
+
+        .btn-secondary:hover {
+            background: #3498db;
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 70px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #0a0a0a;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 40px 30px;
+            border-radius: 12px;
+            border-left: 4px solid #3498db;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.2);
+            border-left-color: #ff6b6b;
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #3498db;
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: #b0b0b0;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .stats {
+            background: #1a1a1a;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            color: #ff6b6b;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .stat-item p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+
+        .featured-section {
+            padding: 70px 20px;
+            background-color: #000000;
+        }
+
+        .featured-section h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: white;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .featured-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #3498db;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+
+        .product-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #2d2d2d;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(52, 152, 219, 0.25);
+            border-color: #3498db;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #2d2d2d;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .product-info p {
+            color: #b0b0b0;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-card .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        .view-all-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .testimonials-section {
+            padding: 70px 20px;
+            background: #0a0a0a;
+        }
+
+        .testimonials-section h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: white;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .testimonials-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #ff6b6b;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            border-top: 3px solid #ff6b6b;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 4rem;
+            color: #3498db;
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        .testimonial-text {
+            color: #d0d0d0;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-rating {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px solid #3498db;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-section {
+            background: #000000;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .newsletter-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .newsletter-section p {
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            color: #b0b0b0;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 15px;
+            border: 1px solid #3498db;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .newsletter-form .btn {
+            padding: 12px 30px;
+            margin: 0;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: #b0b0b0;
+            padding: 40px 20px 20px;
+            text-align: center;
+            border-top: 2px solid #3498db;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .footer-column h4 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #3498db;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2d2d2d;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo {
+                width: 100%;
+                text-align: center;
+            }
+
+            .header-controls {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .featured-section h2,
+            .testimonials-section h2 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 60px 20px;
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo and Controls -->
+    <header>
+        <div class="logo">🛍️ My Shop</div>
+        <div class="header-controls">
+            <p id="data" style="margin: 0; font-size: 0.9rem;"></p>
+            <button id="themetoggle">🌓 Toggle Theme</button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 id="Greetings">Welcome to My Shop</h1>
+        <p class="hero-subtitle">Discover premium authentic products at unbeatable prices</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="document.querySelector('.products-grid').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+            <a href="products.html" class="btn btn-secondary">View All Products</a>
+        </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">✓</div>
+            <h3>100% Authentic</h3>
+            <p>All products are verified and come with authenticity certificates</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Fast & Free Shipping</h3>
+            <p>Quick delivery to your doorstep within 3-5 business days</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Best Prices</h3>
+            <p>Competitive pricing with quality guarantee</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Secure Shopping</h3>
+            <p>100% secure transactions with buyer protection</p>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="stat-item">
+            <h4>10,000+</h4>
+            <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+            <h4>500+</h4>
+            <p>Products Available</p>
+        </div>
+        <div class="stat-item">
+            <h4>99.8%</h4>
+            <p>Satisfaction Rate</p>
+        </div>
+        <div class="stat-item">
+            <h4>24/7</h4>
+            <p>Customer Support</p>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section">
+        <h2>Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="image/tripple colab.jpg" alt="Louis Vuitton Tripple Collab" class="product-image" onerror="this.src='https://via.placeholder.com/240x220?text=Product+1'">
+                <div class="product-info">
+                    <h3>Louis Vuitton Tripple Collab</h3>
+                    <p>Exclusive limited edition sneaker</p>
+                    <div class="product-price">KSh 2,800</div>
+                    <button class="btn btn-primary">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="image/metalic red.jpg" alt="Jordan 4 Metallic Red" class="product-image" onerror="this.src='https://via.placeholder.com/240x220?text=Product+2'">
+                <div class="product-info">
+                    <h3>Jordan 4 Metallic Red</h3>
+                    <p>Classic sneaker with premium finish</p>
+                    <div class="product-price">KSh 2,400</div>
+                    <button class="btn btn-primary">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="image/no white.jpg" alt="Jordan 5 Off-White Black" class="product-image" onerror="this.src='https://via.placeholder.com/240x220?text=Product+3'">
+                <div class="product-info">
+                    <h3>Jordan 5 Off-White Black</h3>
+                    <p>Designer collaboration piece</p>
+                    <div class="product-price">KSh 2,700</div>
+                    <button class="btn btn-primary">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="image/carmine.jpg" alt="Jordan 6 Carmine" class="product-image" onerror="this.src='https://via.placeholder.com/240x220?text=Product+4'">
+                <div class="product-info">
+                    <h3>Jordan 6 Carmine</h3>
+                    <p>Iconic basketball shoe</p>
+                    <div class="product-price">KSh 2,400</div>
+                    <button class="btn btn-primary">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="view-all-btn">
+            <a href="products.html" class="btn btn-primary">View All Products →</a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Why Choose My Shop?</h2>
+        <p>We've been serving customers for years with authentic products, exceptional service, and competitive prices. Join thousands of satisfied customers today!</p>
+        <button class="btn btn-primary" onclick="document.querySelector('.testimonials-section').scrollIntoView({behavior: 'smooth'})">See Customer Reviews</button>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Excellent quality and authentic products! Fast delivery and great customer service. Highly recommended!"
+                </div>
+                <div class="testimonial-author">Sarah Johnson</div>
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐ 5/5</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Best prices I've found. Everything arrived in perfect condition and exactly as described. Will shop again!"
+                </div>
+                <div class="testimonial-author">Mike Chen</div>
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐ 5/5</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Been a customer for 2 years. Never disappointed. Authentic products, great service, always on time!"
+                </div>
+                <div class="testimonial-author">Emily Rodriguez</div>
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐ 5/5</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <h2>Stay Updated</h2>
+        <p>Subscribe to get exclusive deals, new arrivals, and special offers</p>
+        <form class="newsletter-form" id="newsletterForm">
+            <input 
+                type="email" 
+                id="newsletterEmail" 
+                placeholder="Enter your email address" 
+                required
+            >
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <div id="newsletterFeedback" style="display: none; margin-top: 15px; text-align: center; font-weight: 600;"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <p>My Shop is your trusted source for authentic, quality products at the best prices. Shop with confidence!</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Customer Support</h4>
+                <ul>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Connect With Us</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 My Shop. All rights reserved. | Quality Guaranteed | Fast Delivery | Excellent Service</p>
+        </div>
+    </footer>
+
+    <script src="JS Script.js"></script>
+    <script>
+        // Newsletter Email Subscription
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterEmail = document.getElementById('newsletterEmail');
+        const newsletterFeedback = document.getElementById('newsletterFeedback');
+
+        // Get existing subscribers from localStorage
+        function getSubscribers() {
+            const subscribers = localStorage.getItem('newsletters');
+            return subscribers ? JSON.parse(subscribers) : [];
+        }
+
+        // Save subscriber email
+        function addSubscriber(email) {
+            const subscribers = getSubscribers();
+            if (!subscribers.includes(email)) {
+                subscribers.push(email);
+                localStorage.setItem('newsletters', JSON.stringify(subscribers));
+                return true;
+            }
+            return false;
+        }
+
+        // Handle newsletter form submission
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = newsletterEmail.value.trim();
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                newsletterFeedback.textContent = '❌ Please enter a valid email address';
+                newsletterFeedback.style.color = 'var(--accent-red, #ff6b6b)';
+                newsletterFeedback.style.display = 'block';
+                return;
+            }
+
+            // Check if already subscribed
+            const isNewSubscriber = addSubscriber(email);
+            
+            if (isNewSubscriber) {
+                // Success message
+                newsletterFeedback.textContent = '✅ Thank you for subscribing! Check your email for exclusive offers.';
+                newsletterFeedback.style.color = '#34dc58';
+                newsletterFeedback.style.display = 'block';
+                
+                // Log subscription
+                console.log('New subscriber:', {
+                    email: email,
+                    subscribedAt: new Date().toISOString()
+                });
+            } else {
+                // Already subscribed
+                newsletterFeedback.textContent = '⚠️ This email is already subscribed to our newsletter';
+                newsletterFeedback.style.color = 'var(--accent-blue, #3498db)';
+                newsletterFeedback.style.display = 'block';
+            }
+
+            // Reset form
+            newsletterForm.reset();
+            
+            // Hide feedback after 5 seconds
+            setTimeout(() => {
+                newsletterFeedback.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

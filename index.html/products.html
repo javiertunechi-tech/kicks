@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - My Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Theme Variables */
+        html {
+            --bg-primary: #000000;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-light: #b0b0b0;
+            --accent-blue: #3498db;
+            --accent-red: #ff6b6b;
+            --accent-red-hover: #ff5252;
+            --border-color: #2d2d2d;
+        }
+
+        html[data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-tertiary: #eeeeee;
+            --text-primary: #1a1a1a;
+            --text-secondary: #333333;
+            --text-light: #555555;
+            --accent-blue: #2980b9;
+            --accent-red: #e74c3c;
+            --accent-red-hover: #c0392b;
+            --border-color: #cccccc;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav {
+            background: var(--accent-blue);
+            padding: 12px 20px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        header {
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            border-bottom: 2px solid var(--accent-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-controls a {
+            background: var(--accent-red);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .header-controls a:hover {
+            background: var(--accent-red-hover);
+        }
+
+        #CartCount {
+            background: var(--accent-red);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-card {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .products-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(52, 152, 219, 0.2);
+            border-color: var(--accent-blue);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .products-card h2,
+        .products-card h3,
+        .products-card h4 {
+            margin: 0;
+            color: var(--accent-blue);
+            padding: 15px 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .products-card p {
+            color: var(--text-light);
+            padding: 0 15px 15px;
+            margin: 5px 0 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent-red);
+        }
+
+        .AddToCart, .addToCart {
+            width: calc(100% - 30px);
+            margin: 0 15px 15px;
+            padding: 12px 15px;
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .AddToCart:hover, .addToCart:hover {
+            background: var(--accent-red-hover);
+            transform: translateY(-2px);
+        }
+
+        #themetoggle {
+            padding: 8px 15px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: 600;
+        }
+
+        #themetoggle:hover {
+            background: #2980b9;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="products-page">
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="products.html">PRODUCTS</a>
+        <a href="cart.html">CART</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="about.html">ABOUT</a>
+    </nav>
+
+    <header>
+        <h1>🛍️ Our Products</h1>
+        <div class="header-controls">
+            <button id="themetoggle">🌙 Dark Mode</button>
+            <a href="cart.html">🛒 Cart (<span id="CartCount">0</span>)</a>
+        </div>
+    </header>
+
+    <section class="products-grid">
+        <div class="products-card">
+            <img src="image/tripple colab.jpg" alt="Louis Vuitton Tripple Collab" class="product-image">
+            <h2>Louis Vuitton Tripple Collab</h2>
+            <p>KSh 2,800</p>
+            <button class="add-to-cart" data-product-id="1" data-product-name="Louis Vuitton Tripple Collab" data-product-price="2800">🛒 Add To Cart</button>
+        </div>
+        <div class="products-card">
+            <img src="image/metalic red.jpg" alt="Jordan 4 Metallic Red" class="product-image">
+            <h3>Jordan 4 Metallic Red</h3>
+            <p>KSh 2,400</p>
+            <button class="add-to-cart" data-product-id="2" data-product-name="Jordan 4 Metallic Red" data-product-price="2400">🛒 Add To Cart</button>
+        </div>
+        <div class="products-card">
+            <img src="image/no white.jpg" alt="Jordan 5 off-white black" class="product-image">
+            <h4>Jordan 5 off-white black</h4>
+            <p>KSh 2,700</p>
+            <button class="add-to-cart" data-product-id="3" data-product-name="Jordan 5 off-white black" data-product-price="2700">🛒 Add To Cart</button>
+        </div>
+        <div class="products-card">
+            <img src="image/carmine.jpg" alt="Jordan 6 Carmine" class="product-image">
+            <h3>Jordan 6 Carmine</h3>
+            <p>KSh 2,400</p>
+            <button class="add-to-cart" data-product-id="4" data-product-name="Jordan 6 Carmine" data-product-price="2400">🛒 Add To Cart</button>
+        </div>
+        <div class="products-card">
+            <img src="image/balenciaga.jpg" alt="Balenciaga" class="product-image">
+            <h3>Balenciaga</h3>
+            <p>KSh 2,400</p>
+            <button class="add-to-cart" data-product-id="5" data-product-name="Balenciaga" data-product-price="2400">🛒 Add To Cart</button>
+        </div>
+        <div class="products-card">
+            <img src="image/campus.jpg" alt="Campus" class="product-image">
+            <h3>Campus</h3>
+            <p>KSh 1,800</p>
+            <button class="add-to-cart" data-product-id="6" data-product-name="Campus" data-product-price="1800">🛒 Add To Cart</button>
+        </div>
+        <div class="products-card">
+            <img src="image/macqueen.jpg" alt="Alexander McQueen" class="product-image">
+            <h3>Alexander McQueen</h3>
+            <p>KSh 1,600</p>
+            <button class="add-to-cart" data-product-id="7" data-product-name="Alexander McQueen" data-product-price="1600">🛒 Add To Cart</button>
+        </div>
+        <div class="products-card">
+            <img src="image/dolce.jpg" alt="Dolce & Gabbana" class="product-image">
+            <h3>Dolce & Gabbana</h3>
+            <p>KSh 4,000</p>
+            <button class="add-to-cart" data-product-id="8" data-product-name="Dolce & Gabbana" data-product-price="4000">🛒 Add To Cart</button>
+        </div>
+        <div class="products-card">
+            <img src="image/valentino.jpg" alt="Valentino" class="product-image">
+            <h3>Valentino</h3>
+            <p>KSh 5,000</p>
+            <button class="add-to-cart" data-product-id="9" data-product-name="Valentino" data-product-price="5000">🛒 Add To Cart</button>
+        </div>
+    </section>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themetoggle');
+        const htmlElement = document.documentElement;
+        
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        updateThemeButton(currentTheme);
+        
+        function updateThemeButton(theme) {
+            if (theme === 'light') {
+                themeToggle.textContent = '🌙 Dark Mode';
+            } else {
+                themeToggle.textContent = '☀️ Light Mode';
+            }
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        });
+
+        // Cart Functions
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function addToCart(productId, productName, productPrice) {
+            const cart = getCart();
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1
+                });
+            }
+            
+            saveCart(cart);
+            showNotification(`${productName} added to cart!`);
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('CartCount').textContent = totalItems;
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: var(--accent-red);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Add event listeners to all add-to-cart buttons
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                const productName = this.getAttribute('data-product-name');
+                const productPrice = this.getAttribute('data-product-price');
+                addToCart(productId, productName, productPrice);
+            });
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize cart count
+        updateCartCount();
+    </script>
+</body>
+</html>

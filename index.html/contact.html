@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - My Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Theme Variables */
+        html {
+            --bg-primary: #000000;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-light: #b0b0b0;
+            --accent-blue: #3498db;
+            --accent-red: #ff6b6b;
+            --accent-red-hover: #ff5252;
+            --border-color: #2d2d2d;
+        }
+
+        html[data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-tertiary: #eeeeee;
+            --text-primary: #1a1a1a;
+            --text-secondary: #333333;
+            --text-light: #555555;
+            --accent-blue: #2980b9;
+            --accent-red: #e74c3c;
+            --accent-red-hover: #c0392b;
+            --border-color: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav {
+            background: var(--accent-blue);
+            padding: 12px 20px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-blue);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .lead {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .contact-form h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-blue);
+        }
+
+        .contact-form {
+            background: var(--bg-secondary);
+            padding: 50px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            background: var(--bg-tertiary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .button {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .button:not(.secondary) {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .button:not(.secondary):hover {
+            background: var(--accent-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .button.secondary {
+            background: transparent;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .button.secondary:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        #formFeedback {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        #formFeedback.success {
+            background: rgba(52, 220, 88, 0.1);
+            color: #34dc58;
+            border: 1px solid #34dc58;
+            display: block;
+        }
+
+        #formFeedback.error {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            display: block;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .info-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-blue);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.15);
+        }
+
+        .info-card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-card-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .info-card a {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .info-card a:hover {
+            color: var(--accent-red-hover);
+        }
+
+        .hours-list {
+            list-style: none;
+            color: var(--text-light);
+        }
+
+        .hours-list li {
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .hours-list li strong {
+            color: var(--text-secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent-blue);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+            transform: translateY(-3px);
+        }
+
+        .faq-section {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .faq-section h4 {
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .faq-section p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            color: var(--text-light);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid var(--accent-blue);
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent-red);
+        }
+
+        #themetoggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 18px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 999;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        #themetoggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-form {
+                padding: 30px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            #themetoggle {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body class="contact-page">
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <header>
+        <h1>Get In Touch</h1>
+        <p class="lead">We'd love to hear from you! Send us a message and we'll respond as soon as possible.</p>
+    </header>
+
+    <main>
+        <div class="contact-layout">
+            <!-- Contact Form -->
+            <section class="contact-form">
+                <h2>Send Us A Message</h2>
+                <form id="contactForm" novalidate>
+                    <div>
+                        <label for="name">Full Name *</label>
+                        <input id="name" name="name" type="text" required placeholder="Your full name">
+                    </div>
+
+                    <div>
+                        <label for="email">Email Address *</label>
+                        <input id="email" name="email" type="email" required placeholder="your@email.com">
+                    </div>
+
+                    <div>
+                        <label for="phone">Phone Number</label>
+                        <input id="phone" name="phone" type="tel" placeholder="+254 700 000000">
+                    </div>
+
+                    <div>
+                        <label for="subject">Subject *</label>
+                        <input id="subject" name="subject" type="text" required placeholder="How can we help?">
+                    </div>
+
+                    <div>
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us more about your inquiry..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="button">Send Message</button>
+                        <button type="reset" class="button secondary">Clear Form</button>
+                    </div>
+                    <div id="formFeedback" role="status" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <!-- Contact Information Sidebar -->
+            <aside class="contact-info">
+                <!-- Email Card -->
+                <div class="info-card">
+                    <div class="info-card-icon">📧</div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:info@myshop.co.ke">info@myshop.co.ke</a></p>
+                    <p style="font-size: 0.9rem;">We respond within 24-48 hours</p>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="info-card">
+                    <div class="info-card-icon">📱</div>
+                    <h3>Phone</h3>
+                    <p><a href="tel:+254717712985">+254 71771285</a></p>
+                    <p style="font-size: 0.9rem;">Mon-Fri: 9:00 AM - 6:00 PM</p>
+                </div>
+
+                <!-- Address Card -->
+                <div class="info-card">
+                    <div class="info-card-icon">📍</div>
+                    <h3>Address</h3>
+                    <p>My Shop<br>Nairobi, Kenya</p>
+                    <p style="font-size: 0.9rem;">Available for local pickups</p>
+                </div>
+
+                <!-- Hours Card -->
+                <div class="info-card">
+                    <div class="info-card-icon">⏰</div>
+                    <h3>Business Hours</h3>
+                    <ul class="hours-list">
+                        <li>
+                            <strong>Mon - Fri:</strong>
+                            <span>8:00 AM - 6:00 PM</span>
+                        </li>
+                        <li>
+                            <strong>Saturday:</strong>
+                            <span>10:00 AM - 4:00 PM</span>
+                        </li>
+                        <li>
+                            <strong>Sunday:</strong>
+                            <span>Closed</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Links Card -->
+                <div class="info-card">
+                    <div class="info-card-icon">🤝</div>
+                    <h3>Follow Us</h3>
+                    <p>Stay updated with our latest products and offers</p>
+                    <div class="social-links">
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="WhatsApp">💬</a>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h4>❓ Quick FAQ</h4>
+                    <p><strong>Response time?</strong> We typically respond within 24-48 hours on business days.</p>
+                    <p style="margin-top: 12px;"><strong>Payment methods?</strong> We accept M-Pesa, bank transfer, and card payments.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> My Shop. All rights reserved.</p>
+        <p>📧 info@myshop.co.ke • 📱 +254 71771285 • 💬 24/7 Customer Support</p>
+    </footer>
+
+    <button id="themetoggle">🌙 Dark Mode</button>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themetoggle');
+        const htmlElement = document.documentElement;
+        
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        updateThemeButton(currentTheme);
+        
+        function updateThemeButton(theme) {
+            if (theme === 'light') {
+                themeToggle.textContent = '🌙 Dark Mode';
+            } else {
+                themeToggle.textContent = '☀️ Light Mode';
+            }
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        });
+
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Contact Form Handling
+        const form = document.getElementById('contactForm');
+        const feedback = document.getElementById('formFeedback');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!form.checkValidity()) {
+                feedback.textContent = '❌ Please fill all required fields correctly.';
+                feedback.classList.add('error');
+                feedback.classList.remove('success');
+                return;
+            }
+
+            const data = {
+                name: form.name.value.trim(),
+                email: form.email.value.trim(),
+                phone: form.phone.value.trim(),
+                subject: form.subject.value.trim(),
+                message: form.message.value.trim()
+            };
+
+            // Log the data (in a real app, send to backend)
+            console.log('Contact form submission:', data);
+
+            // Show success message
+            feedback.textContent = '✅ Thank you! Your message has been sent. We\'ll respond within 24-48 hours.';
+            feedback.classList.add('success');
+            feedback.classList.remove('error');
+            
+            // Reset form
+            form.reset();
+            
+            // Hide feedback after 5 seconds
+            setTimeout(() => {
+                feedback.classList.remove('success', 'error');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

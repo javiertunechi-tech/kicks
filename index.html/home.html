@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - My Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Theme Variables */
+        html {
+            --bg-primary: #000000;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-light: #b0b0b0;
+            --accent-blue: #3498db;
+            --accent-red: #ff6b6b;
+            --accent-red-hover: #ff5252;
+            --border-color: #2d2d2d;
+        }
+
+        html[data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-tertiary: #eeeeee;
+            --text-primary: #1a1a1a;
+            --text-secondary: #333333;
+            --text-light: #555555;
+            --accent-blue: #2980b9;
+            --accent-red: #e74c3c;
+            --accent-red-hover: #c0392b;
+            --border-color: #cccccc;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .hero {
+            background-color: var(--bg-primary);
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--text-primary);
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid var(--accent-blue);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: var(--accent-red);
+            color: var(--text-primary);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 107, 107, 0.3);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--bg-secondary);
+        }
+
+        .feature-card {
+            background: var(--bg-tertiary);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 3px solid var(--accent-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .featured-products {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--bg-primary);
+        }
+
+        .featured-banner {
+            width: 100%;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2);
+        }
+
+        .featured-banner img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .featured-products h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-primary);
+        }
+
+        .products-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-showcase-item {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-showcase-item:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.25);
+        }
+
+        .product-showcase-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .product-price {
+            color: var(--accent-red);
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .view-all-btn {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .testimonials {
+            background: var(--bg-primary);
+            padding: 60px 20px;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-primary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .newsletter {
+            background: var(--bg-secondary);
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        .newsletter h2 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .newsletter p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .newsletter-form button {
+            padding: 12px 30px;
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--accent-red-hover);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 40px 20px;
+            background-color: var(--bg-secondary);
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item h4 {
+            color: var(--accent-red);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: var(--text-light);
+        }
+
+        footer {
+            background: var(--bg-primary);
+            color: var(--text-light);
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid #2d2d2d;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .featured-products h2,
+            .testimonials h2 {
+                font-size: 1.8rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <h1 id="Greetings">My Shop</h1>
+        <p id="data"></p>
+        <button id="themetoggle">Toggle Theme</button>
+    </header>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to My Shop</h1>
+        <p>Discover our premium collection of original, validated products at unbeatable prices</p>
+        <p>Get the latest drip in town...till your thirst is sartisied</p>
+        <button class="cta-button" onclick="document.querySelector('.featured-products').scrollIntoView({behavior: 'smooth'})">Explore Products</button>
+    </section>
+
+    <!-- Key Features -->
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">✓</div>
+            <h3>100% Original</h3>
+            <p>All our products are guaranteed authentic and come with verification certificates.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Quick and reliable shipping directly to your doorstep within 3-5 business days.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Affordable Prices</h3>
+            <p>Competitive pricing without compromising on quality or authenticity.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Secure Shopping</h3>
+            <p>Your transactions are protected with industry-leading security standards.</p>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="stat-item">
+            <h4>10K+</h4>
+            <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+            <h4>500+</h4>
+            <p>Products Available</p>
+        </div>
+        <div class="stat-item">
+            <h4>99.8%</h4>
+            <p>Satisfaction Rate</p>
+        </div>
+        <div class="stat-item">
+            <h4>24/7</h4>
+            <p>Customer Support</p>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <div class="featured-banner">
+            <img src="image/valentino.jpg" alt="Featured Designer Outfits Collection" onerror="this.src='https://via.placeholder.com/1200x300?text=Featured+Designer+Outfits'">
+        </div>
+        <h2>Featured Designer Outfits</h2>
+        <div class="products-showcase">
+            <div class="product-showcase-item">
+                <img src="image/no white.jpg" alt="Off-white(Black)" onerror="this.src='https://via.placeholder.com/220x200?text=Designer+Blazer'">
+                <div class="product-info">
+                    <h3>Jordan 5 Off-white Black </h3>
+                    <p>Comfy with aerating black mesh inside</p>
+                    <div class="product-price">KSh 2,700</div>
+                    <button class="cta-button add-to-cart" data-product-id="1" data-product-name="Luxury Designer Blazer" data-product-price="1850" style="width: 100%; padding: 10px;">🛒 Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-showcase-item">
+                <img src="image/carmine.jpg" alt="6 Carmine" onerror="this.src='https://via.placeholder.com/220x200?text=Designer+Dress'">
+                <div class="product-info">
+                    <h3>Jordan 6 Carmine</h3>
+                    <p>Respect to the Red colorway that shouts bright color</p>
+                    <div class="product-price">KSh 2,400</div>
+                    <button class="cta-button add-to-cart" data-product-id="2" data-product-name="Classic Designer Dress" data-product-price="2200" style="width: 100%; padding: 10px;">🛒 Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-showcase-item">
+                <img src="image/campus.jpg" alt="Adidas Campus" onerror="this.src='https://via.placeholder.com/220x200?text=Designer+Jeans'">
+                <div class="product-info">
+                    <h3>Adidas Campus</h3>
+                    <p>All black with red laces that just pose at flexing</p>
+                    <div class="product-price">KSh 1,800</div>
+                    <button class="cta-button add-to-cart" data-product-id="3" data-product-name="Premium Designer Jeans" data-product-price="1250" style="width: 100%; padding: 10px;">🛒 Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-showcase-item">
+                <img src="image/tripple colab.jpg" alt="Tripple Collab" onerror="this.src='https://via.placeholder.com/220x200?text=Designer+Trousers'">
+                <div class="product-info">
+                    <h3>Air force Tripple Collab</h3>
+                    <p>Tailored by Virgil, Louis and Nike</p>
+                    <div class="product-price">KSh 2,800      </div>
+                    <button class="cta-button add-to-cart" data-product-id="4" data-product-name="Designer Formal Trousers" data-product-price="1600" style="width: 100%; padding: 10px;">🛒 Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-showcase-item">
+                <img src="image/kick.jpg" alt="Mettalic Grey" onerror="this.src='https://via.placeholder.com/220x200?text=Designer+Jacket'">
+                <div class="product-info">
+                    <h3>Jordan 4 Mettalic Grey</h3>
+                    <p>Designer that leaves by standers turning</p>
+                    <div class="product-price">KSh 2,550   </div>
+                    <button class="cta-button add-to-cart" data-product-id="5" data-product-name="Premium Winter Jacket" data-product-price="2550" style="width: 100%; padding: 10px;">🛒 Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-showcase-item">
+                <img src="image/dolce.jpg" alt="Dolce and gabbana" onerror="this.src='https://via.placeholder.com/220x200?text=Designer+Polo'">
+                <div class="product-info">
+                    <h3>Dolce & Gabbana</h3>
+                    <p>Premium leather material</p>
+                    <div class="product-price">KSh 4,000 </div>
+                    <button class="cta-button add-to-cart" data-product-id="6" data-product-name="Designer Polo Shirt" data-product-price="8905" style="width: 100%; padding: 10px;">🛒 Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="view-all-btn">
+            <a href="products.html" class="cta-button">View All Products</a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Excellent quality and fast delivery! The products are exactly as described. Highly recommended!"
+                </div>
+                <div class="testimonial-author">- Sarah Johnson</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Great prices and authentic products. Customer service was very helpful when I had questions."
+                </div>
+                <div class="testimonial-author">- Mike Chen</div>
+            </div>
+            <div class="testimonial">=
+                <div class="testimonial-text">
+                    "I've been a customer for 2 years now. Never disappointed with quality or service. 5 stars!"
+                </div>
+                <div class="testimonial-author">- Emily Rodriguez</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <h2>Stay Updated</h2>
+        <p>Subscribe to our newsletter for exclusive deals and new product announcements</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 My Shop. All rights reserved.</p>
+        <p>Quality Products | Fast Delivery | Excellent Service</p>
+    </footer>
+
+    <script src="JS Script.js"></script>
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themetoggle');
+        const htmlElement = document.documentElement;
+        
+        // Check for saved theme preference or default to dark
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        updateThemeButton(currentTheme);
+        
+        // Update button text based on theme
+        function updateThemeButton(theme) {
+            if (theme === 'light') {
+                themeToggle.textContent = '🌙 Dark Mode';
+            } else {
+                themeToggle.textContent = '☀️ Light Mode';
+            }
+        }
+        
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', function() {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        });
+
+        // Cart Functionality
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function addToCart(productId, productName, productPrice) {
+            const cart = getCart();
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1
+                });
+            }
+            
+            saveCart(cart);
+            showNotification(`${productName} added to cart!`);
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            // Update cart count display if it exists
+            const cartCountElement = document.getElementById('cartCount');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--accent-red);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Add event listeners to all add-to-cart buttons
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                const productName = this.getAttribute('data-product-name');
+                const productPrice = this.getAttribute('data-product-price');
+                addToCart(productId, productName, productPrice);
+            });
+        });
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize cart count on page load
+        updateCartCount();
+    </script>
+</body>
+</html>
